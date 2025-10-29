@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Insert title here</title>
+	<link rel="icon" type="image/x-icon" href="/static/image/fraud_icon.png">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<script src="/static/js/tailwind.config.js"></script>
+	
+	<script src="/static/js/rp_js.js"></script>
+	<style>
+			input:-webkit-autofill, input:-webkit-autofill:hover,input:-webkit-autofill:focus,input:-webkit-autofill:active{-webkit-background-clip: text;}
+			input::placeholder {color:black !important;}
+	</style>
+<script>
+	if (window.history.replaceState){
+		window.history.replaceState(null,null,window.location.href);
+	}
+
+</script>
+</head>
+<body class="p-0 m-0" style="background-attachment: fixed; background-size: cover;background-repeat: no-repeat;background-position: center center; background-image: url('/static/image/bg.jpg')">
+	<div class=" min-h-screen w-full p-10 flex justify-center items-center  bg-white bg-opacity-[70%]">
+		<div class=" lg:w-2/3 w-full shadow-[0px_0px_30px_rgba(0,0,0,0.5)] p-10 rounded-lg bg-white bg-opacity-[85%]">
+			{% block content %}
+			
+			{% endblock %}
+		</div>
+	</div>
+</body>
+</html>

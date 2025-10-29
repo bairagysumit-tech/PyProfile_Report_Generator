@@ -1,0 +1,105 @@
+{% extends 'rp_base.html' %}
+{% block content %}
+		
+			<div class="   flex justify-between">
+				<div class="border w-[75%] ">
+					<form method="POST" enctype="multipart/form-data" class="w-full">
+						{% csrf_token %}
+						<div class="w-full flex justify-between items-center border border-black p-2 rounded">
+							{% if st %}
+							<input  class="w-full bg-transparent focus:outline-none focus:ring-0 active:outline-none appearance-none"    type="text" name='query' placeholder="{{st}}" >
+							{% else %}
+							<input  class="w-full bg-transparent focus:outline-none focus:ring-0 active:outline-none appearance-none"    type="text" name='query' placeholder="Find Report Profile" >
+							{% endif %}
+							<button class="flex items-center shadow-xl border rounded hover:bg-gray-100 p-1" type="submit"><i class="fa-solid fa-magnifying-glass text-sm px-1"> </i> Search</button>
+						</div>
+					</form>
+				</div>
+				
+				<div class=" w-[25%] flex justify-end items-center ">
+					<a class="" href='/addreport/'><button class="bg-blue-500 text-white w-full px-4 py-2 rounded hover:bg-blue-700">Add Report</button></a>
+				</div>
+				
+
+			</div>
+			
+			{% if mass or st %}
+			<div class="mt-5 text-green-700">
+				<h1>{{mass}}</h1>
+			</div>
+			{% endif %}
+			{% if result or st %}
+			
+			<div class=" border-b py-5 ">
+				<div class="flex justify-between items-center">
+					<h1 class="font-bold"><span class="text-green-700 text-2xl">{{result}} </span> reports found  this query.</h1>
+					<div class="relative inline-block  w-fit ">
+					
+					<div class=" flex justify-between items-center">
+					  <h1 class="pe-5 font-bold">Sort by</h1>
+					  <div class="border px-2 rounded-md text-sm font-medium drop_down">
+					  <button  class=" dropdownbutton inline-flex justify-center  px-2 py-2    focus:outline-none"></button>
+					  <i class="fa-solid fa-caret-down"></i>
+					  </div>
+					</div>
+					  
+					  <div id="dropdownMenu" class="dropdownMenu hidden origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50">
+					    <div class="py-1 filter_list" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+					    	<a href="/report_filter?query=Latest" class="latest block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">Latest</a>
+					      	<a href="/report_filter?query=Oldest" class="oldest block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">Oldest</a>
+					      	<a href="/report_filter?query=Bank" class=" bank block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">Bank</a>
+					      	<a href="/report_filter?query=Instagram" class=" instagrm block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">Instagram</a>
+					      	<a href="/report_filter?query=Facebook" class=" facebook block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">Facebook</a>
+					      	<a href="/report_filter?query=Paypal" class="paypal block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">Paypal</a>
+					      	<a href="/report_filter?query=Other" class="other block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">Other</a>
+					    </div>
+					  </div>
+					</div>
+				</div>
+			</div>
+			
+			<div class="my-5">
+			
+			<div class="">
+				<!-- Dropdown Wrapper -->
+
+
+			
+			<div class="letest">
+			
+				<table class="w-full table-auto w-full">
+				  <thead>
+				    <tr class="text-left border-b">
+				    	<th class="">Date</th>
+				      	<th>Platform</th>
+				      	<th>Descripation</th>
+				      	<th>Deatils</th>
+				    </tr>
+				  </thead>
+				  <tbody>
+				  {% for n in report %}
+				    <tr class="text-left border-b">
+						<td class="px-1">{{n.reported_at}}</td>
+						<td class="px-1">{{n.platform}}</td>
+					  	<td class="px-1 truncate whitespace-nowrap overflow-hidden max-w-[120px] sm:max-w-[200px] md:max-w-[300px] lg:max-w-[400px]" title="The Sliding Mr. Bones (Next Stop, Pottersville)">
+					    	{{n.description}}
+					  	</td>
+					  <td class="px-1 text-center">
+					  	<a class="font-lg visited:text-gray-400 link_view" href="/rp_ditels/{{n.id}}"><i class="fa-solid fa-paperclip"></i></a>
+					  </td>
+				    </tr>
+				    {% endfor %}
+
+				  </tbody>
+				  
+				</table>
+				
+				</div>
+							
+			</div>
+			
+			
+			{% endif %}
+			
+			
+{% endblock %}

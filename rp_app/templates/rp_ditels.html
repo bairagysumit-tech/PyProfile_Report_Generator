@@ -1,0 +1,40 @@
+{% extends 'rp_base.html' %}
+
+{% block content %}
+<div class="w-full">
+	<div class="">
+		<div class="flex justify-between items-center border-b py-2 my-5"> 
+			<div class="">Date: <span class="font-bold">{{report.reported_at}}</span></div>
+			<div class="">Fraud: <span class="font-bold">{{report.account_identifier}}</span></div>
+			<div class="">Platform :<span class="font-bold">{{report.platform}}</span></div>
+		</div>
+		
+		<div class="">
+			<p>{{report.description}}</p>
+		</div>
+		
+		<div class="">
+		
+			{% if file_ext == ".pdf" %}
+				<div class="flex justify-center items-center p-5">
+    				<a href="{{ report.evidence.url }}" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" target="_blank"><i class="fa-solid fa-file-pdf"></i> Open PDF</a>
+				</div>
+			{% elif file_ext == ".jpg" or file_ext == ".png" %}
+				<div class="flex justify-center items-center">
+		    	<img src="{{ report.evidence.url }}" alt="Evidence">
+		    	</div>
+			{% elif file_ext == ".doc" or file_ext == ".docx" or file_ext == ".xlsx" %}
+				<div class="flex justify-center items-center p-5">
+					<a href="{{ report.evidence.url }}" download class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+	  				<i class="fa-solid fa-file-arrow-down"></i> Download File
+					</a>
+				</div>
+			{% endif %}
+		
+		</div>
+	</div>
+
+</div>
+
+
+{% endblock %}
